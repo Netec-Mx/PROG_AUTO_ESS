@@ -1,0 +1,3 @@
+Recepción de abastecimiento - Mesa de operaciones
+Referencia: OC-4103
+Se recibieron 100 etiquetas de identificación. La entrega se registra como parcial hasta confirmar el segundo lote. El soporte debe archivarse con un nombre que permita localizar el mensaje y el archivo de origen.

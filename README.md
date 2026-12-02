@@ -1,12 +1,14 @@
 <a href="https://netec.com">
-  <img src="https://static.wixstatic.com/media/96edd2_934dddb3230b4b16b1d1c56c51143738~mv2.png" alt="Logo de Netec" width="300"/>
+  <img src="assets/LogoNetec.png" alt="Logo de Netec" width="300"/>
 </a>
 
 # Fundamentos de Programación, Automatización y Power Automate
 
 ## Plataforma de laboratorios
 
-Te damos la bienvenida a la plataforma de laboratorios del curso Fundamentos de programación, automatización y Power Automate. Mediante prácticas progresivas, representarás soluciones con algoritmos y diagramas de flujo, construirás flujos con conectores estándar de Microsoft 365 e integrarás aprobaciones y manejo de errores.
+Te damos la bienvenida a la plataforma de laboratorios del curso Fundamentos de programación, automatización y Power Automate. Trabajarás como parte de la mesa de operaciones bancarias: primero diseñarás y probarás la evaluación de transferencias internas; después automatizarás decisiones, lotes y seguimiento de solicitudes de abastecimiento. Finalmente integrarás Forms, SharePoint, Outlook y Approvals en un proceso de registro, decisión y notificación con manejo de errores. Cada capítulo reutiliza los conceptos o recursos del anterior.
+
+**Antes de iniciar:** revisar la [Setup Guide](SETUP_GUIDE.md). Para consultar sintaxis y operaciones del diseñador, utilizar la [referencia técnica](REFERENCIA_TECNICA.md). Las 19 prácticas suman 672 minutos (11 h 12 min); el curso completo dura 16 horas. Descargar los insumos desde cada guía y conservar los productos en las carpetas de trabajo. No se necesita un conector Premium.
 
 
 ## Lista de laboratorios
@@ -17,7 +19,7 @@ Haz clic en los enlaces para abrir el README individual de cada práctica.
 
 #### [Práctica 1. De un problema a un algoritmo con apoyo de Copilot Chat](Capitulo01/Practica01/README.md)
 
-- Descripción: Definir el objetivo, las entradas, las salidas y las restricciones de un proceso bancario ficticio. Redactar un algoritmo y revisar con Copilot Chat sus vacíos y excepciones.
+- Descripción: Definir el objetivo, las entradas, las salidas y las restricciones de un proceso bancario de laboratorio. Redactar un algoritmo y revisar con Copilot Chat sus vacíos y excepciones.
 - ⏱️ Duración estimada: 25 min.
 
 #### [Práctica 2. Pseudocódigo y diagrama de flujo con apoyo de Copilot Chat](Capitulo01/Practica02/README.md)
@@ -27,18 +29,15 @@ Haz clic en los enlaces para abrir el README individual de cada práctica.
 
 #### [Práctica 3. Prueba de escritorio en Excel: variables, decisiones, contador y acumulador](Capitulo01/Practica03/README.md)
 
-- Descripción: Recorrer casos de prueba en Excel Online para registrar variables, aplicar decisiones y comprobar el funcionamiento de un contador y un acumulador.
+- Descripción: Recorrer casos de prueba en Excel Online con condiciones booleanas, fórmulas de decisión, estados anterior/posterior de variables y comprobación de contador y acumulador.
 - ⏱️ Duración estimada: 20 min.
 
 #### [Práctica 4. Identificación de candidatos a RPA](Capitulo01/Practica04/README.md)
 
-- Descripción: Clasificar tareas según su potencial de automatización, la intervención humana requerida y las excepciones que deben contemplarse.
+- Descripción: Clasificar tareas según su potencial de automatización, intervención humana y excepciones, contrastando los criterios con Copilot Chat.
 - ⏱️ Duración estimada: 15 min.
 
-#### [Demostración inicial: una automatización en acción](Capitulo01/Demostracion01/README.md)
-
-- Descripción: Observar un flujo terminado para reconocer el disparador, la condición y el resultado antes de desarrollar la lógica de programación.
-- ⏱️ Duración estimada: 12 min.
+> La demostración inicial de 12 minutos pertenece a los contenidos conceptuales del temario; no se incluye como práctica adicional.
 
 ### Capítulo 2. Power Platform, inteligencia artificial y primeros pasos en Power Automate
 
@@ -71,7 +70,7 @@ Haz clic en los enlaces para abrir el README individual de cada práctica.
 
 #### [Práctica 10. Contador y acumulador sobre un conjunto de datos](Capitulo03/Practica10/README.md)
 
-- Descripción: Procesar un arreglo con Apply to each, aplicar condiciones y consolidar resultados mediante un contador y un acumulador.
+- Descripción: Procesar un arreglo con Apply to each, aplicar condiciones y observar los estados anterior y posterior del contador y acumulador en cada iteración.
 - ⏱️ Duración estimada: 45 min.
 
 #### [Práctica 11. Expresiones y operaciones con datos](Capitulo03/Practica11/README.md)
@@ -110,7 +109,7 @@ Haz clic en los enlaces para abrir el README individual de cada práctica.
 
 #### [Práctica 17. Diseño del caso integrador](Capitulo05/Practica17/README.md)
 
-- Descripción: Definir entradas, salidas, reglas y excepciones de un proceso ficticio, representando la solución con un algoritmo y un diagrama de flujo.
+- Descripción: Definir entradas, salidas, reglas y excepciones de un proceso de abastecimiento, representarlo con algoritmo y diagrama y contrastar con Copilot Chat.
 - ⏱️ Duración estimada: 20 min.
 
 #### [Práctica 18. Implementación y prueba del caso integrador](Capitulo05/Practica18/README.md)
