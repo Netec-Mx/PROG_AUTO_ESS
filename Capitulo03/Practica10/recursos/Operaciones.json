@@ -1,0 +1,50 @@
+[
+  {
+    "Id": "SOL-001",
+    "Categoria": " Operacion ",
+    "Estado": "Aprobado",
+    "Importe": "250.50",
+    "FechaSolicitud": "2026-10-01T08:30:00Z",
+    "Prioridad": "Normal"
+  },
+  {
+    "Id": "SOL-002",
+    "Categoria": "Servicio",
+    "Estado": "Pendiente",
+    "Importe": 120.0,
+    "FechaSolicitud": "2026-10-02T09:15:00Z",
+    "Prioridad": "Urgente"
+  },
+  {
+    "Id": "SOL-003",
+    "Categoria": "Operacion",
+    "Estado": "Aprobado",
+    "Importe": 780.0,
+    "FechaSolicitud": "2026-10-03T11:45:00Z",
+    "Prioridad": "Normal"
+  },
+  {
+    "Id": "SOL-004",
+    "Categoria": "Tecnologia",
+    "Estado": "Aprobado",
+    "Importe": 1500.0,
+    "FechaSolicitud": "2026-10-04T14:20:00Z",
+    "Prioridad": "Baja"
+  },
+  {
+    "Id": "SOL-005",
+    "Categoria": "Servicio",
+    "Estado": "Pendiente",
+    "Importe": 99.99,
+    "FechaSolicitud": "2026-10-05T16:10:00Z",
+    "Prioridad": "Normal"
+  },
+  {
+    "Id": "SOL-006",
+    "Categoria": " Tecnologia ",
+    "Estado": "Aprobado",
+    "Importe": 1470.0,
+    "FechaSolicitud": "2026-10-06T18:00:00Z",
+    "Prioridad": "Baja"
+  }
+]

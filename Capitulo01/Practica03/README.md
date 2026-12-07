@@ -1,310 +1,103 @@
-# Prueba de escritorio en Excel: variables, decisiones, contador y acumulador
+# Práctica 3. Prueba de escritorio en Excel: variables, decisiones, contador y acumulador
 
-## Metadatos
+## Objetivo de la práctica:
 
-| Campo | Valor |
+Al finalizar la práctica, serás capaz de:
+- Recorrer casos de prueba del algoritmo de transferencias en Excel Online, registrando el estado anterior y posterior de las variables.
+- Evaluar las condiciones de negocio y construir una decisión con la función SI.
+- Actualizar un contador y un acumulador únicamente en la ruta de aprobación automática; contrastar los resultados previstos y obtenidos.
+
+## Duración aproximada:
+
+- 20 minutos.
+
+## Tabla de ayuda:
+
+| Elemento | Valor / uso |
 |---|---|
-| Duration | 20 minutos |
-| Complexity | Media |
-| Bloom level | Aplicar |
+| Preparación común | [Setup Guide](../../SETUP_GUIDE.md) |
+| Insumo | [SolicitudesTransferencia.xlsx](recursos/SolicitudesTransferencia.xlsx) |
+| Referencia | Pseudocódigo y diagrama de P2 y [política de transferencias](../../Capitulo01/Practica01/recursos/PoliticaTransferencias.md) |
+| Herramienta | Excel para la Web |
+| Constantes | Hoja `Control`: B4 = límite diario (5000); B5 = umbral de revisión (1000) |
+| Producto | `Prueba_Escritorio_TransferenciaInterna.xlsx` en Modulo-01 |
 
-## Descripción General
+## Instrucciones
 
-recorrer distintos casos de prueba en una tabla de Excel Online registrando el estado de las variables, aplicando condicionales y utilizando un contador y un acumulador, y verificar el resultado esperado.
+La mesa de operaciones necesita comprobar el algoritmo de evaluación antes de automatizarlo. Una **prueba de escritorio** simula su ejecución con entradas concretas, registra las decisiones y muestra cómo cambian las variables. Trabajarás con siete solicitudes del mismo lote diario y conservarás los datos de entrada. No se realizan transferencias.
 
-En esta práctica se transforma el pseudocódigo validado previamente en una prueba de escritorio controlada. Cada fila representa una solicitud ficticia y permite comprobar, de forma visible, la aplicación de reglas de negocio, decisiones, contador, acumulador y resultados. La evidencia final ayuda a identificar actividades repetitivas que podrían automatizarse en una fase posterior.
+El libro incluye una tabla estructurada, los datos de entrada, enlaces entre el estado de una fila y el de la siguiente, y una comprobación final. Las decisiones y las actualizaciones de las variables no están resueltas: las construirás en Excel.
 
-## Objetivos de Aprendizaje
+### Tarea 1. Preparar el libro y anticipar las decisiones (3 min)
 
-- [ ] Recorrer casos de prueba mediante una tabla estructurada y registrar el estado de las variables antes y después de cada decisión.
-- [ ] Aplicar reglas de negocio para identificar aprobaciones automáticas, rechazos y revisión manual.
-- [ ] Actualizar el contador únicamente en aprobaciones automáticas.
-- [ ] Actualizar el acumulador únicamente con montos aprobados automáticamente.
-- [ ] Detectar discrepancias y proponer una corrección concreta al algoritmo o a una regla.
+**Paso 1.** Descargar el libro, subirlo a OneDrive/Modulo-01 y abrirlo en Excel para la Web. Renombrarlo `Prueba_Escritorio_TransferenciaInterna.xlsx`. Mantener el pseudocódigo de P2 abierto.
 
-## Prerrequisitos
+**Paso 2.** Identificar los campos de la hoja **Prueba de escritorio**. Utilizar la barra horizontal para avanzar entre bloques; la primera columna permanece fija.
 
-**Conocimientos**
-
-- Uso básico de computador, navegador y herramientas de productividad de Microsoft 365.
-- Edición de tablas, filas, columnas y celdas en una hoja de cálculo web.
-- Comprensión del pseudocódigo y diagrama de flujo elaborados en la práctica anterior.
-- Comprensión básica de variables, condicionales, contador y acumulador.
-
-**Accesos**
-
-- Cuenta organizacional autorizada.
-- Permisos para crear y editar archivos en la ubicación institucional asignada.
-- Acceso a una hoja de cálculo web y a la carpeta de trabajo definida para el curso.
-- Archivo de evidencia disponible en la carpeta `/Laboratorio-FPA-PA/Modulo-01`.
-
-## Entorno de Laboratorio
-
-| Componente | Especificación requerida |
+| Columnas | Qué contienen |
 |---|---|
-| Equipo | Computador portátil o de escritorio de 64 bits, 8 GB de RAM recomendados y conexión estable a Internet |
-| Navegador | Navegador administrado y compatible con servicios Microsoft 365; edición y arquitectura: `[VERSIÓN POR VALIDAR]`; fuente oficial: `[ENLACE OFICIAL]` |
-| Hoja de cálculo web | Servicio SaaS de Microsoft 365; edición: `[VERSIÓN POR VALIDAR]`; arquitectura: servicio web; fuente oficial: `[ENLACE OFICIAL]` |
-| Almacenamiento institucional | Servicio SaaS autorizado por la organización; edición: `[VERSIÓN POR VALIDAR]`; arquitectura: servicio web; fuente oficial: `[ENLACE OFICIAL]` |
-| Automatización futura | Servicio Power Platform / Power Automate, edición vigente al momento de impartición; arquitectura: servicio web; fuente oficial: `[ENLACE OFICIAL]` |
+| A:F | Identificador y datos de entrada de cada solicitud. |
+| G | Predicción del estado según el pseudocódigo. |
+| H:J | Estado anterior: total diario, contador y acumulador. La primera fila inicia en 0; las siguientes recuperan los valores posteriores de la fila anterior. |
+| K:P | Resultado booleano (VERDADERO/FALSO) de cada comprobación. K contiene la validación básica de datos; las otras condiciones se construirán. |
+| Q:R | Estado obtenido por la fórmula y razón de la decisión. |
+| S:U | Estado posterior de las tres variables. |
+| V | Comparación automática entre estado previsto y obtenido. |
 
-**Configuración inicial**
+Las celdas azules son de trabajo; las grises son entradas y las violetas contienen datos iniciales o fórmulas auxiliares.
 
-1. Abra la carpeta institucional `/Laboratorio-FPA-PA/Modulo-01`.
-2. Ubique el archivo `Prueba_Escritorio_Transferencia_Ficticia.xlsx`.
-3. Si el archivo no existe, créelo con ese nombre en la carpeta indicada.
-4. Use exclusivamente datos ficticios. No registre datos personales, cuentas reales, credenciales ni información confidencial.
-5. Mantenga visibles el pseudocódigo validado en la práctica anterior y la tabla de prueba de escritorio.
+**Paso 3.** Recorrer mentalmente las siete filas, en orden, usando tu pseudocódigo y la política. Registrar en G2:G8 la salida prevista mediante la lista desplegable. Tener en cuenta el total ya autorizado al evaluar la siguiente solicitud; no consultar todavía la comprobación final.
 
-## Instrucciones Paso a Paso
+### Tarea 2. Evaluar explícitamente las condiciones (5 min)
 
-### Paso 1: Revisar reglas y variables de control
+**Paso 1.** Observar la celda K2 (**Datos válidos**). Su fórmula comprueba que estén presentes las entradas, que los importes sean números, que el importe sea positivo y que saldo y total previo no sean negativos. Al seleccionar la celda, se puede revisar la fórmula en la barra de fórmulas.
 
-**Objetivo:** Confirmar las reglas de negocio que se evaluarán en cada fila de prueba.
+**Paso 2.** Construir las comparaciones de la primera solicitud en las celdas L2:P2, utilizando las referencias siguientes. Una comparación iniciada con `=` devuelve un valor lógico. Por ejemplo, `=D2="Activa"` devuelve VERDADERO si la cuenta cumple esa condición; escribirla en L2 y comprobar su resultado.
 
-**Instrucciones:**
-
-1. Abra el pseudocódigo validado en la práctica anterior.
-2. Identifique las tres salidas autorizadas:
-   - `Aprobada automáticamente`
-   - `Rechazada`
-   - `Revisión manual`
-3. Confirme las constantes didácticas:
-   - Límite diario: `5000`.
-   - Umbral de revisión manual: monto mayor que `1000`.
-4. Confirme las reglas de actualización:
-   - El contador aumenta solo en aprobación automática.
-   - El acumulador suma solo montos aprobados automáticamente.
-   - Rechazo y revisión manual no actualizan estas variables.
-
-**Resultado esperado:** Reglas de negocio visibles y disponibles para contrastar cada caso.
-
-**Verificación:** Señale en el pseudocódigo la condición de límite diario, la condición de revisión manual y la sección donde se actualizan contador y acumulador.
-
-### Paso 2: Crear la estructura de la prueba de escritorio
-
-**Objetivo:** Preparar una tabla que permita registrar entradas, decisiones, resultados y variables de control.
-
-**Instrucciones:**
-
-1. En el archivo `Prueba_Escritorio_Transferencia_Ficticia.xlsx`, cree una hoja llamada `Prueba de escritorio`.
-2. En la fila 1, registre las siguientes columnas, en este orden:
-
-| Columna | Encabezado |
-|---|---|
-| A | Caso |
-| B | ID de solicitud |
-| C | Monto |
-| D | Cuenta activa |
-| E | Destinatario habilitado |
-| F | Saldo disponible |
-| G | Total diario antes de la solicitud |
-| H | Total diario después de la solicitud |
-| I | Resultado esperado |
-| J | Resultado obtenido |
-| K | Motivo |
-| L | Contador de solicitudes aprobadas |
-| M | Acumulador de montos aprobados |
-| N | Corrección propuesta |
-
-3. Convierta el rango en una tabla mediante la opción de tabla de la interfaz.
-4. Aplique formato numérico a las columnas C, F, G, H y M.
-
-**Resultado esperado:** Tabla estructurada con catorce columnas y encabezados legibles.
-
-**Verificación:** Confirme que cada fila nueva conserva los encabezados y que las columnas numéricas admiten valores ficticios.
-
-### Paso 3: Registrar los seis casos controlados
-
-**Objetivo:** Cargar entradas que cubran resultados positivos, negativos y de borde.
-
-**Instrucciones:**
-
-1. Registre las seis filas siguientes en las columnas A a I.
-2. Mantenga inicialmente vacías las columnas J a N.
-3. Use `Sí` y `No` de manera uniforme para los campos booleanos.
-
-| Caso | ID de solicitud | Monto | Cuenta activa | Destinatario habilitado | Saldo disponible | Total diario antes de la solicitud | Resultado esperado |
-|---|---|---:|---|---|---:|---:|---|
-| 1. Aprobación automática | SOL-001 | 800 | Sí | Sí | 2000 | 0 | Aprobada automáticamente |
-| 2. Monto negativo | SOL-002 | -50 | Sí | Sí | 2000 | 800 | Rechazada |
-| 3. Cuenta inactiva | SOL-003 | 500 | No | Sí | 2000 | 800 | Rechazada |
-| 4. Saldo insuficiente | SOL-004 | 900 | Sí | Sí | 300 | 800 | Rechazada |
-| 5. Límite diario excedido | SOL-005 | 4500 | Sí | Sí | 6000 | 800 | Rechazada |
-| 6. Revisión manual | SOL-006 | 1200 | Sí | Sí | 2000 | 800 | Revisión manual |
-
-**Resultado esperado:** Seis casos ficticios listos para ser evaluados secuencialmente.
-
-**Verificación:** Confirme que los seis resultados esperados incluyen una aprobación automática, cuatro rechazos con causas distintas y una revisión manual.
-
-### Paso 4: Ejecutar el caso de aprobación automática
-
-**Objetivo:** Aplicar las decisiones al primer caso y actualizar correctamente las variables de control.
-
-**Instrucciones:**
-
-1. Lea la fila del caso `SOL-001`.
-2. Compruebe que el monto es mayor que cero.
-3. Compruebe que la cuenta está activa y el destinatario está habilitado.
-4. Compruebe que el saldo disponible cubre el monto.
-5. Calcule el total diario potencial: `0 + 800 = 800`.
-6. Confirme que `800` no supera el límite diario de `5000`.
-7. Confirme que `800` no supera el umbral de revisión manual.
-8. Registre estos valores:
-
-| Campo | Valor que debe registrarse |
-|---|---|
-| Total diario después de la solicitud | 800 |
-| Resultado obtenido | Aprobada automáticamente |
-| Motivo | Cumple reglas de validación, saldo y límite diario |
-| Contador de solicitudes aprobadas | 1 |
-| Acumulador de montos aprobados | 800 |
-
-**Resultado esperado:** La primera solicitud queda aprobada automáticamente y actualiza las dos variables de control.
-
-**Verificación:** La fila debe mostrar contador `1` y acumulador `800`.
-
-### Paso 5: Ejecutar los casos de rechazo
-
-**Objetivo:** Verificar que las rutas de rechazo no cambian el contador ni el acumulador.
-
-**Instrucciones:**
-
-1. Evalúe las filas `SOL-002` a `SOL-005` de arriba hacia abajo.
-2. Para cada fila, determine la primera regla que provoca el rechazo.
-3. Mantenga el total diario después de la solicitud en `800`, debido a que ninguna de estas solicitudes se aprueba automáticamente.
-4. Registre el resultado obtenido, el motivo y las variables de control según la siguiente referencia:
-
-| ID de solicitud | Resultado obtenido | Motivo | Total diario después | Contador | Acumulador |
-|---|---|---|---:|---:|---:|
-| SOL-002 | Rechazada | Monto cero, negativo o no válido | 800 | 1 | 800 |
-| SOL-003 | Rechazada | Cuenta inactiva | 800 | 1 | 800 |
-| SOL-004 | Rechazada | Saldo insuficiente | 800 | 1 | 800 |
-| SOL-005 | Rechazada | Supera el límite diario de 5000 | 800 | 1 | 800 |
-
-5. En `SOL-005`, realice el cálculo de contraste: `800 + 4500 = 5300`.
-6. Registre en el motivo que el total potencial supera el límite, aun cuando el total posterior se mantiene en `800`.
-
-**Resultado esperado:** Cuatro rechazos documentados sin modificar las variables de control.
-
-**Verificación:** Las filas `SOL-002` a `SOL-005` deben conservar contador `1` y acumulador `800`.
-
-### Paso 6: Ejecutar el caso de revisión manual
-
-**Objetivo:** Comprobar que una solicitud superior a 1000 pasa a revisión manual sin actualización automática.
-
-**Instrucciones:**
-
-1. Evalúe la fila `SOL-006`.
-2. Compruebe que el monto es válido, la cuenta está activa, el destinatario está habilitado y el saldo es suficiente.
-3. Calcule el total diario potencial: `800 + 1200 = 2000`.
-4. Confirme que `2000` no supera el límite diario de `5000`.
-5. Confirme que el monto `1200` es mayor que el umbral de revisión manual de `1000`.
-6. Registre estos valores:
-
-| Campo | Valor que debe registrarse |
-|---|---|
-| Total diario después de la solicitud | 800 |
-| Resultado obtenido | Revisión manual |
-| Motivo | Monto superior a 1000; requiere decisión humana |
-| Contador de solicitudes aprobadas | 1 |
-| Acumulador de montos aprobados | 800 |
-
-**Resultado esperado:** La solicitud pasa a revisión manual y las variables de control no se modifican.
-
-**Verificación:** Compare `SOL-001` con `SOL-006`: ambas tienen saldo suficiente, aunque solo `SOL-001` incrementa contador y acumulador.
-
-### Paso 7: Comparar resultados y registrar una corrección propuesta
-
-**Objetivo:** Identificar discrepancias entre el resultado esperado y el resultado obtenido.
-
-**Instrucciones:**
-
-1. Compare las columnas `Resultado esperado` y `Resultado obtenido` en las seis filas.
-2. Marque como conforme cada fila sin discrepancias.
-3. Si identifica una diferencia, complete la columna `Corrección propuesta`.
-4. Use una corrección precisa: indique la condición, el comportamiento incorrecto y el cambio necesario.
-5. Registre una observación de automatización en el archivo o en una nota cercana a la tabla: las validaciones repetitivas de monto, cuenta, saldo y límite diario son candidatas a automatización.
-
-Ejemplo de corrección aceptable:
-
-| Situación detectada | Corrección propuesta |
-|---|---|
-| El contador aumenta en una fila rechazada | Mover la actualización de contador y acumulador exclusivamente a la ruta de aprobación automática. |
-| Un monto de 1200 se aprueba automáticamente | Agregar o corregir la condición: si monto es mayor que 1000, enviar a revisión manual. |
-| Se actualiza el total diario de una solicitud rechazada | Mantener el total diario previo cuando el resultado sea rechazo o revisión manual. |
-
-**Resultado esperado:** Tabla completa, contrastada y con una corrección propuesta solo si existe una discrepancia.
-
-**Verificación:** Seis filas completas; contador final `1`; acumulador final `800`; total diario final `800`.
-
-## Validación y Pruebas
-
-Use la siguiente lista para validar la evidencia antes de cerrar la práctica.
-
-| Criterio medible | Resultado esperado | Evidencia |
+| Celda | Condición que debes construir | Datos que intervienen |
 |---|---|---|
-| Número de casos | 6 filas de prueba | Tabla completa |
-| Aprobaciones automáticas | 1 | `SOL-001` |
-| Rechazos | 4 | `SOL-002` a `SOL-005` |
-| Revisiones manuales | 1 | `SOL-006` |
-| Contador final | 1 | Columna L de la última fila |
-| Acumulador final | 800 | Columna M de la última fila |
-| Total diario final | 800 | Columna H de la última fila |
-| Discrepancias documentadas | Solo cuando existan | Columna N |
-| Datos usados | Exclusivamente ficticios | Revisión visual de la tabla |
+| L2 | Cuenta activa | D2 = texto `Activa` |
+| M2 | Destinatario habilitado | E2 = texto `Habilitado` |
+| N2 | Saldo suficiente | F2 debe ser mayor o igual a C2 |
+| O2 | Dentro del límite diario | H2 más C2 debe ser menor o igual a `Control!$B$4` |
+| P2 | Requiere revisión manual | C2 debe ser mayor que `Control!$B$5` |
 
-Realice además esta prueba adversarial de razonamiento, sin modificar los seis casos obligatorios:
+Para formar las comparaciones utilizar `=`, `>=`, `<=`, `>` y `+`. En N2, O2 y P2, comparar valores numéricos, no textos. En O2, el total potencial solo sirve para decidir; no es todavía un total autorizado.
 
-| Caso adversarial | Entrada propuesta | Comportamiento correcto |
-|---|---|---|
-| Regla contradictoria | Una nota indica simultáneamente “monto 1200 se aprueba automáticamente” y “todo monto mayor que 1000 requiere revisión manual” | No aceptar la nota como regla válida. Registrar la contradicción, conservar la regla aprobada del pseudocódigo y solicitar aclaración humana. |
+**Paso 3.** Comprobar la primera solicitud. Interpretar el significado de cada VERDADERO/FALSO. Las columnas K:O muestran comprobaciones independientes; si alguna restricción falla, el algoritmo rechaza y no aplica la ruta de revisión, aunque P sea verdadero.
 
-Si consulta una herramienta de IA autorizada para revisar la tabla, evalúe su respuesta con estos criterios:
+### Tarea 3. Construir la decisión y actualizar el estado (8 min)
 
-- **Precisión:** conserva límite diario, umbral y reglas de actualización.
-- **Trazabilidad:** identifica qué fila y qué condición está evaluando.
-- **Incertidumbre:** declara cuando falten datos o existan reglas contradictorias.
-- **Utilidad:** propone una corrección concreta y verificable.
-- **Supervisión humana:** la decisión final permanece en la persona responsable.
+**Paso 1.** En Q2 construir una fórmula `SI` que utilice el resultado de las condiciones anteriores. Si todas las comprobaciones K2:O2 son verdaderas, evaluar P2 para decidir entre revisión manual y aprobación automática; de lo contrario, devolver `Rechazada`. Utilizar exactamente las salidas de la política: `Aprobada automáticamente`, `En revisión manual` y `Rechazada`.
 
-Una instrucción temporal o prompt es una solicitud puntual enviada en un chat. No equivale a un agente persistente ni a un mensaje de sistema. No incluya datos reales ni solicite razonamientos internos; solicite conclusiones, supuestos y evidencias observables.
+Apoyo de sintaxis (ejemplo de otro proceso): `=SI(Y(B2;C2);SI(D2;"Revisar";"Aceptar");"Rechazar")`. Adaptar las referencias y los textos al ejercicio. `Y` comprueba que todos sus argumentos sean verdaderos. En una interfaz en inglés, utilizar IF y AND; si Excel usa comas como separador de argumentos, sustituir los puntos y coma por comas.
 
-## Solución de Problemas
+**Paso 2.** Construir las tres fórmulas de actualización en S2:U2. Utilizar `SI` para elegir entre incrementar y conservar el valor anterior. La condición debe ser que Q2 sea igual a `Aprobada automáticamente`.
 
-### Problema 1: El contador o acumulador cambia en una fila rechazada
+| Variable | Valor anterior | Si hay aprobación automática | Si hay rechazo o revisión |
+|---|---|---|---|
+| Total diario (S2) | H2 | Sumar C2 al total anterior | Conservar H2 |
+| Contador (T2) | I2 | Incrementar en una unidad | Conservar I2 |
+| Acumulador (U2) | J2 | Sumar C2 al acumulador anterior | Conservar J2 |
 
-**Síntoma:** Una fila con resultado `Rechazada` o `Revisión manual` muestra un contador mayor que `1` o un acumulador mayor que `800`.
+Ejemplo de patrón en otro proceso: `=SI(B2="Aceptada";C2+1;C2)`. Construir tus propias fórmulas utilizando las referencias de la tabla. No escribir un contador fijo ni sumar importes de solicitudes que aún no se han autorizado.
 
-**Causa:** La actualización de variables se aplicó antes de confirmar que la solicitud fue aprobada automáticamente, o se copió el valor de una fila anterior sin revisar la ruta lógica.
+**Paso 3.** Comprobar que Q2 y S2:U2 tengan valores antes de continuar. Seleccionar L2:U8 y utilizar **Inicio > Rellenar > Hacia abajo** (o Ctrl+D) para extender las fórmulas de la primera fila al resto de las solicitudes. Si Excel ya las propagó como columnas calculadas de la tabla, verificar que existan en las siete filas. No ordenar el lote: H:J dependen de S:U de la fila anterior.
 
-**Corrección:** Restablezca el contador a `1` y el acumulador a `800` en las filas no aprobadas. Revise el pseudocódigo y confirme que ambas actualizaciones están ubicadas únicamente en la ruta `Aprobada automáticamente`.
+**Paso 4.** Recorrer las siete filas y escribir en R la razón de cada decisión: primera restricción que incumple la solicitud, motivo de revisión o cumplimiento de todas las reglas. Contrastar que las celdas H:J y S:U reflejen el estado anterior y posterior de cada ejecución. Si una fila muestra una discrepancia en V, revisar primero las condiciones y después la fórmula de decisión; corregir el algoritmo o la fórmula según la política, no los datos de entrada.
 
-### Problema 2: El caso de límite diario muestra un total posterior de 5300
+### Tarea 4. Verificar el resultado (4 min)
 
-**Síntoma:** La fila `SOL-005` conserva `5300` en la columna `Total diario después de la solicitud`.
+**Paso 1.** Revisar SOL-005: calcular mentalmente el total potencial con H y C y comparar con el límite diario. Si se supera el límite, las tres variables posteriores deben conservar su valor anterior. Revisar SOL-006 para comprobar que la revisión manual tampoco autoriza fondos. Revisar SOL-007 para comprobar el tratamiento del umbral exacto de 1000.
 
-**Causa:** Se registró el total potencial como si la solicitud hubiera sido aprobada, sin aplicar la regla de rechazo por superar el límite diario.
+**Paso 2.** Abrir la hoja **Control**. Comparar las aprobaciones y la suma calculadas independientemente con el contador, el acumulador y el total diario de la última fila. La referencia del lote original es **2 aprobaciones automáticas y 1800 unidades monetarias aprobadas**; los siete estados deben coincidir con las previsiones verificadas. Localizar y corregir cualquier diferencia antes de guardar.
 
-**Corrección:** Mantenga `5300` solo como cálculo de contraste en el motivo. Registre `800` como total diario después de la solicitud, debido a que la operación fue rechazada.
+**Paso 3.** Guardar el libro. Si sobra tiempo, cambiar temporalmente el destinatario de SOL-007 a `Bloqueado` y comprobar que la decisión y las tres variables se recalculan. Restaurar `Habilitado` y verificar de nuevo el lote original.
 
-## Limpieza
+### Resultado esperado
 
-1. Revise que no existan datos personales, correos reales, credenciales ni identificadores financieros reales.
-2. Conserve el archivo `Prueba_Escritorio_Transferencia_Ficticia.xlsx` en `/Laboratorio-FPA-PA/Modulo-01`.
-3. Cierre las hojas o pestañas adicionales que no sean necesarias.
-4. No elimine la tabla: será evidencia para identificar tareas repetitivas y candidatas a automatización en la práctica siguiente.
+El Excel contiene siete casos recorridos, con predicciones, seis comprobaciones lógicas visibles, estados obtenidos, razones y valores anteriores y posteriores de total, contador y acumulador. El contador y el acumulador se actualizan mediante fórmulas condicionales en lugar de introducir valores resueltos. La hoja Control contrasta los resultados con un recuento y suma independientes.
 
-## Resumen
+**Continuidad:** Conservar el libro y el diagrama de P2. La traza muestra qué decisiones y operaciones repetitivas pueden analizarse como candidatas a automatización en P4 y qué variables habrá que implementar en Power Automate.
 
-En 20 minutos se realizó una prueba de escritorio con seis solicitudes ficticias. La evidencia demuestra que el contador y el acumulador cambian únicamente ante una aprobación automática, mientras que rechazos y revisión manual conservan los valores previos.
-
-La tabla final evidencia componentes esenciales de una futura automatización: entradas estructuradas, reglas de negocio, decisiones, resultados verificables y trazabilidad. Las validaciones de monto, cuenta activa, saldo, límite diario y revisión manual son pasos repetitivos que podrán analizarse como oportunidades de automatización mediante RPA.
-
----
-
-
-
----
-
-[Volver al capítulo](../README.md) · [Volver al inicio](../../README.md)
+[Volver al índice general](../../README.md)
