@@ -16,7 +16,6 @@ Al finalizar la práctica, serás capaz de:
 | Elemento | Valor / uso |
 |---|---|
 | Preparación común | [Setup Guide](../../SETUP_GUIDE.md) |
-| Consulta técnica | [Referencia de expresiones y diseñador](../../REFERENCIA_TECNICA.md) |
 | Flujo | `PA10_ConsolidarOperaciones` |
 | Datos | [Operaciones.json](recursos/Operaciones.json) — seis registros, mismo esquema para P11 |
 | Variables | `varRegistros` Array, `varContadorAprobados` Integer, `varImporteAcumulado` Float |

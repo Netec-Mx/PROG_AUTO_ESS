@@ -15,7 +15,6 @@ Al finalizar la práctica, serás capaz de:
 | Elemento | Valor / uso |
 |---|---|
 | Preparación común | [Setup Guide](../../SETUP_GUIDE.md) |
-| Consulta técnica | [Referencia de expresiones y diseñador](../../REFERENCIA_TECNICA.md) |
 | Flujo base | `PA16_DecisionSolicitudRobusta` |
 | Flujo integrador | `PA18_AbastecimientoIntegrado` |
 | Entrada | Formulario y lista de P14; [política](../../Capitulo05/Practica17/recursos/PoliticaAbastecimiento.md) y diseño de P17 |

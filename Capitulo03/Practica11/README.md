@@ -16,7 +16,6 @@ Al finalizar la práctica, serás capaz de:
 | Elemento | Valor / uso |
 |---|---|
 | Preparación común | [Setup Guide](../../SETUP_GUIDE.md) |
-| Consulta técnica | [Referencia de expresiones y diseñador](../../REFERENCIA_TECNICA.md) |
 | Flujo | `PA11_ReporteOperaciones` |
 | Entrada | [Operaciones.json](../../Capitulo03/Practica10/recursos/Operaciones.json) |
 | Salida | Código, categoría en mayúsculas sin espacios, fecha dd/MM/yyyy, importe y valor con recargo de ejercicio 19 % (no regla fiscal) |
@@ -39,7 +38,7 @@ El equipo debe preparar un reporte de las operaciones aprobadas para revisar imp
 
 ### Tarea 3. Transformar y calcular (12 min)
 
-**Paso 1.** Agregar **Operaciones de datos > Seleccionar (Select)**, renombrar `Seleccionar_reporte`. En From usar Body de `Filtrar_importes_validos`. En Map crear cinco claves en la columna izquierda y, para cada valor de la derecha, seleccionar fx y construir la expresión correspondiente. En Select, `item()` representa un registro del arreglo filtrado, no el arreglo completo. Usar estas pistas y el [apoyo de sintaxis](../../REFERENCIA_TECNICA.md):
+**Paso 1.** Agregar **Operaciones de datos > Seleccionar (Select)**, renombrar `Seleccionar_reporte`. En From usar Body de `Filtrar_importes_validos`. En Map crear cinco claves en la columna izquierda y, para cada valor de la derecha, seleccionar fx y construir la expresión correspondiente. En Select, `item()` representa un registro del arreglo filtrado, no el arreglo completo. Usar estas pistas:
 
 | Clave | Campo / función a utilizar |
 |---|---|

@@ -16,7 +16,6 @@ Al finalizar la práctica, serás capaz de:
 | Elemento | Valor / uso |
 |---|---|
 | Preparación común | [Setup Guide](../../SETUP_GUIDE.md) |
-| Consulta técnica | [Referencia de expresiones y diseñador](../../REFERENCIA_TECNICA.md) |
 | Formulario | `Solicitud de operación` (agregar alias cuando corresponda) |
 | Lista | `SolicitudesOperacion` en sitio autorizado (agregar alias cuando corresponda) |
 | Flujo | `PA14_RegistrarSolicitudForms` |

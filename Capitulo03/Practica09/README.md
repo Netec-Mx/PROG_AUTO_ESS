@@ -15,7 +15,6 @@ Al finalizar la práctica, serás capaz de:
 | Elemento | Valor / uso |
 |---|---|
 | Preparación común | [Setup Guide](../../SETUP_GUIDE.md) |
-| Consulta técnica | [Referencia de expresiones y diseñador](../../REFERENCIA_TECNICA.md) |
 | Flujo | `PA09_EvaluarSolicitudOperacion` |
 | Entradas | `Solicitud` Texto, `Area` Texto, `Monto` Número |
 | Variables | `varMonto` Float, `varLimite` Float = 1000, `varResultado` String |

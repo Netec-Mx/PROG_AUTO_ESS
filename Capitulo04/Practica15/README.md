@@ -16,7 +16,6 @@ Al finalizar la práctica, serás capaz de:
 | Elemento | Valor / uso |
 |---|---|
 | Preparación común | [Setup Guide](../../SETUP_GUIDE.md) |
-| Consulta técnica | [Referencia de expresiones y diseñador](../../REFERENCIA_TECNICA.md) |
 | Flujo | `PA15_DecisionSolicitud` |
 | Registro | Lista `SolicitudesOperacion` y formulario de P14 |
 | Aprobador | Correo interno autorizado de la Setup Guide; se admite la propia cuenta de laboratorio |

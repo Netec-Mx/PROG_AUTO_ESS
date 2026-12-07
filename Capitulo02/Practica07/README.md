@@ -16,7 +16,6 @@ Al finalizar la práctica, serás capaz de:
 | Elemento | Valor / uso |
 |---|---|
 | Preparación común | [Setup Guide](../../SETUP_GUIDE.md) |
-| Consulta técnica | [Referencia de expresiones y diseñador](../../REFERENCIA_TECNICA.md) |
 | Flujo de partida | `PA06_ClasificarSolicitud` (P6) |
 | IA | Copilot en Power Automate si está disponible; Microsoft 365 Copilot Chat o asistente autorizado como alternativa |
 | Producto | Flujo mejorado y nota breve `RevisionIA_PA06.docx` en Modulo-02 |

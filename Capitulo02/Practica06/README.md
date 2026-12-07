@@ -16,7 +16,6 @@ Al finalizar la práctica, serás capaz de:
 | Elemento | Valor / uso |
 |---|---|
 | Preparación común | [Setup Guide](../../SETUP_GUIDE.md) |
-| Consulta técnica | [Referencia de expresiones y diseñador](../../REFERENCIA_TECNICA.md) |
 | Flujo | `PA06_ClasificarSolicitud` |
 | Disparador | Manual; `Solicitud` Texto, `Solicitante` Texto, `Importe` Número |
 | Regla | Importe > 1000: revisión; importe positivo <= 1000: continúa a ruta automática, después de prevalidación |

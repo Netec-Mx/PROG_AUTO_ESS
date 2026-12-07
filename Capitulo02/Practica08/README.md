@@ -16,7 +16,6 @@ Al finalizar la práctica, serás capaz de:
 | Elemento | Valor / uso |
 |---|---|
 | Preparación común | [Setup Guide](../../SETUP_GUIDE.md) |
-| Consulta técnica | [Referencia de expresiones y diseñador](../../REFERENCIA_TECNICA.md) |
 | Flujo | `PA06_ClasificarSolicitud`, mejorado en P7 |
 | Prueba guiada | Cambiar temporalmente el operador > por >= en `Requiere_revision` |
 | Datos | Importes 1000, 1001 y 0; código distinto por ejecución |

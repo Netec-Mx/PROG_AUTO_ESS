@@ -16,7 +16,6 @@ Al finalizar la práctica, serás capaz de:
 | Elemento | Valor / uso |
 |---|---|
 | Preparación común | [Setup Guide](../../SETUP_GUIDE.md) |
-| Consulta técnica | [Referencia de expresiones y diseñador](../../REFERENCIA_TECNICA.md) |
 | Flujo | `PA12_SeguimientoSolicitudes` |
 | Disparador | Recurrence; cada 5 minutos durante la prueba |
 | Datos de cola | Cuatro registros incluidos en la guía |

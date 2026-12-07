@@ -16,7 +16,6 @@ Al finalizar la práctica, serás capaz de:
 | Elemento | Valor / uso |
 |---|---|
 | Preparación común | [Setup Guide](../../SETUP_GUIDE.md) |
-| Consulta técnica | [Referencia de expresiones y diseñador](../../REFERENCIA_TECNICA.md) |
 | Flujo | `PA13_ArchivarAdjuntos` |
 | Entrada | [OrdenesRecepcion.xlsx](recursos/OrdenesRecepcion.xlsx) y [NotaRecepcion.txt](recursos/NotaRecepcion.txt) |
 | Carpeta destino | OneDrive empresarial: `/Laboratorio-FPA-PA/Modulo-04/Adjuntos` |
